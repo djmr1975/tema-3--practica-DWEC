@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumen de Película</title>
+</head>
+
+<body>
+    <h1>Resumen de la Película</h1>
+
+    <div id="resumen">Cargando resumen...</div>
+
+    <br>
+    <button onclick="window.location.href='index.html'">Volver</button>
+
+    <script>
+        window.addEventListener("load", function () {
+            const params = new URLSearchParams(window.location.search);
+            const pelicula = params.get("pelicula");
+
+            if (!pelicula) {
+                document.getElementById("resumen").innerText = "Película no especificada.";
+                return;
+            }
+
+            const xhr = new XMLHttpRequest();
+            xhr.onreadystatechange = function () {
+                if (this.readyState === 4) {
+                    if (this.status === 200) {
+                        document.getElementById("resumen").innerText = this.responseText;
+                    } else {
+                        document.getElementById("resumen").innerText = "Resumen no disponible.";
+                    }
+                }
+            };
+
+            xhr.open("GET", `resumenes/${pelicula}.txt`, true);
+            xhr.send();
+        });
+    </script>
+</body>
+
+</html>
